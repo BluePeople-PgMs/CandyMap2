@@ -243,7 +243,7 @@ export function AddHouseSheet({ lat, lng, error, onCancel, onSave }: AddHouseShe
             </div>
           </fieldset>
 
-          <p className="mt-3 text-xs text-foreground/55">Saved on this phone or computer only.</p>
+          <p className="mt-3 text-xs text-foreground/55">Saved to the shared CandyMap.</p>
           {problems.length > 0 ? (
             <ul role="alert" className="mt-2 space-y-1 text-sm text-candy-orange">
               {problems.map((problem) => (

@@ -21,7 +21,7 @@ const EMPTY_HOUSES: House[] = [];
 const PINNED_NEIGHBORHOOD: Neighborhood = {
   id: PINNED_NEIGHBORHOOD_ID,
   name: "Pinned locations",
-  description: "Houses saved on this device that sit outside the demo neighborhoods.",
+  description: "Houses saved outside the demo neighborhoods.",
   bounds: { north: 0, south: 0, east: 0, west: 0 },
   houseCount: 0,
   averageOverall: 0,
@@ -50,7 +50,7 @@ export function RankingsScreen() {
       <div className="mx-auto flex w-full max-w-lg flex-col px-4 py-4 pb-8">
         <h1 className="font-display text-4xl leading-none text-foreground">Rankings</h1>
         <p className="mt-2 text-sm text-foreground/70">
-          Neighborhoods and houses, scored from candy ratings on this device.
+          Neighborhoods and houses, scored from the shared CandyMap ratings.
         </p>
 
         <div

@@ -55,7 +55,7 @@ export function RatingSheet({ houseId }: { houseId: string }) {
         Rate this house
       </button>
       <p className="mt-2 text-center text-xs text-foreground/55">
-        Saved on this device only. No account needed.
+        Saved to the shared CandyMap. No account needed.
       </p>
 
       {open ? (
@@ -71,20 +71,20 @@ export function RatingSheet({ houseId }: { houseId: string }) {
               setSaving(true);
               setError(null);
               const scores = scoresFromStars(stars);
-              const saved = submitHouseRating({
+              void submitHouseRating({
                 houseId,
                 ...scores,
                 comment: trimmedComment || undefined,
+              }).then((saved) => {
+                setSaving(false);
+                if (!saved) {
+                  setError("CandyMap could not store the rating. Check that every score is 1 to 5.");
+                  return;
+                }
+
+                setStatus("Rating saved.");
+                close();
               });
-              setSaving(false);
-
-              if (!saved) {
-                setError("This browser could not store the rating. Check that every score is 1 to 5.");
-                return;
-              }
-
-              setStatus("Rating saved on this device.");
-              close();
             }}
           >
             <div className="min-h-0 max-h-[min(52dvh,26rem)] overflow-y-auto overscroll-y-contain pr-0.5 touch-pan-y">

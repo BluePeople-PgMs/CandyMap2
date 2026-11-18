@@ -21,7 +21,7 @@ const EMPTY_HOUSES: House[] = [];
 const PINNED_NEIGHBORHOOD: Neighborhood = {
   id: PINNED_NEIGHBORHOOD_ID,
   name: "Pinned locations",
-  description: "Houses saved on this device that sit outside the demo neighborhoods.",
+  description: "Houses saved outside the demo neighborhoods.",
   bounds: { north: 0, south: 0, east: 0, west: 0 },
   houseCount: 0,
   averageOverall: 0,

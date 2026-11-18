@@ -368,6 +368,7 @@ export default function CandyMapCanvas() {
   const [savedSpot, setSavedSpot] = useState<DraftPin | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const successTimer = useRef<number | null>(null);
+  const savingPin = useRef(false);
   const [notice, setNotice] = useState<MapNotice | null>(null);
   const [tilesOk, setTilesOk] = useState<boolean | null>(null);
   const [tileVersion, setTileVersion] = useState(0);
@@ -427,18 +428,19 @@ export default function CandyMapCanvas() {
     setSaveError(null);
   }, []);
 
-  const saveDraft = (input: {
+  const saveDraft = async (input: {
     streetNumber: string;
     streetName: string;
     candyTags: CandyTag[];
     stars: number;
   }) => {
-    if (!draft) {
+    if (!draft || savingPin.current) {
       return;
     }
 
     const spot = { lat: draft.lat, lng: draft.lng };
-    const result = savePinnedHouse({
+    savingPin.current = true;
+    const result = await savePinnedHouse({
       streetNumber: input.streetNumber,
       streetName: input.streetName,
       lat: spot.lat,
@@ -446,11 +448,12 @@ export default function CandyMapCanvas() {
       candyTags: input.candyTags,
       stars: input.stars,
     });
+    savingPin.current = false;
 
     if (!result.ok) {
       setSaveError(
         result.reason === "storage"
-          ? "This browser could not store the house. Nothing was saved."
+          ? "CandyMap could not store the house. Nothing was saved."
           : "Add a street number, street name, star rating, and at least one candy tag.",
       );
       return;

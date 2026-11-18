@@ -76,7 +76,7 @@ export function HouseDetailView({
         <EmptyState
           emoji="👻"
           title="House not found"
-          description="That stop is not on this device."
+          description="That stop is not on CandyMap."
         />
       </main>
     );

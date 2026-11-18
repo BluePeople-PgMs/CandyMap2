@@ -1,0 +1,89 @@
+{
+  "name": "candymap",
+  "engine": "supabase-postgres",
+  "project": {
+    "name": "CandyMap",
+    "id": "vhnsoncujaoxgimbfnpg",
+    "organization": "Tutorial",
+    "region": "us-east-2",
+    "url": "https://vhnsoncujaoxgimbfnpg.supabase.co"
+  },
+  "note": "Otros entornos locales usan la misma URL y NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY en .env.local. La clave de servicio no va en la app. La cámara del mapa sigue en localStorage (candymap:map-view:v1).",
+  "access": {
+    "anon": {
+      "select": ["neighborhoods", "houses", "comments", "ratings"],
+      "insert": ["houses donde source = user", "comments", "ratings"],
+      "update": [],
+      "delete": []
+    }
+  },
+  "collections": {
+    "neighborhoods": {
+      "primaryKey": "id",
+      "records": 3,
+      "fields": {
+        "id": { "type": "text", "required": true },
+        "name": { "type": "text", "required": true },
+        "description": { "type": "text", "required": true },
+        "north": { "type": "double precision", "required": true },
+        "south": { "type": "double precision", "required": true },
+        "east": { "type": "double precision", "required": true },
+        "west": { "type": "double precision", "required": true }
+      }
+    },
+    "houses": {
+      "primaryKey": "id",
+      "fields": {
+        "id": { "type": "text", "required": true },
+        "name": { "type": "text", "required": true },
+        "address": { "type": "text", "required": true },
+        "lat": { "type": "double precision", "required": true },
+        "lng": { "type": "double precision", "required": true },
+        "neighborhood_id": {
+          "type": "text",
+          "required": true,
+          "note": "Id de un barrio o pinned si el pin no cae en ninguno."
+        },
+        "candy_types": { "type": "text[]", "required": true },
+        "candy_tags": { "type": "text[]", "required": true },
+        "photo_emoji": { "type": "text", "required": false },
+        "source": { "type": "text", "required": true, "values": ["seed", "user"] },
+        "created_at": { "type": "timestamptz", "required": true },
+        "rating_count": {
+          "type": "integer",
+          "required": true,
+          "note": "Base de la semilla. Las reseñas nuevas no reescriben esta columna; la app las suma en memoria."
+        },
+        "avg_quality": { "type": "double precision", "required": true },
+        "avg_variety": { "type": "double precision", "required": true },
+        "avg_quantity": { "type": "double precision", "required": true },
+        "avg_overall": { "type": "double precision", "required": true }
+      }
+    },
+    "comments": {
+      "primaryKey": "id",
+      "fields": {
+        "id": { "type": "text", "required": true },
+        "house_id": { "type": "text", "required": true, "references": "houses.id" },
+        "author_name": { "type": "text", "required": true },
+        "body": { "type": "text", "required": true },
+        "created_at": { "type": "timestamptz", "required": true },
+        "overall": { "type": "double precision", "required": true }
+      }
+    },
+    "ratings": {
+      "primaryKey": "id",
+      "fields": {
+        "id": { "type": "text", "required": true },
+        "house_id": { "type": "text", "required": true, "references": "houses.id" },
+        "quality": { "type": "double precision", "required": true },
+        "variety": { "type": "double precision", "required": true },
+        "quantity": { "type": "double precision", "required": true },
+        "overall": { "type": "double precision", "required": true },
+        "author_name": { "type": "text", "required": false },
+        "comment": { "type": "text", "required": false },
+        "created_at": { "type": "timestamptz", "required": true }
+      }
+    }
+  }
+}
